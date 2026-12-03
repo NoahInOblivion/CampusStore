@@ -1,6 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -17,12 +17,13 @@ import { getTheme, RADII, SPACING } from '@/theme/tokens';
 
 export default function HomeScreen() {
   const theme = getTheme(useColorScheme());
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
 
   const trimmedQuery = searchQuery.trim();
 
   function handleCategoryPress(category: Category) {
-    Alert.alert('Category Selected', category.name);
+    router.push({ pathname: '/category/[id]', params: { id: category.id } });
   }
 
   return (
