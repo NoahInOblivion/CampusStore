@@ -1,4 +1,4 @@
-import { ColorSchemeName } from 'react-native';
+import { ColorSchemeName, Platform } from 'react-native';
 
 export type AppTheme = {
   isDark: boolean;
@@ -12,38 +12,47 @@ export type AppTheme = {
   accentText: string;
   accentSoft: string;
   accentSoftText: string;
+  highlight: string;
   danger: string;
 };
 
 export const DARK_THEME: AppTheme = {
   isDark: true,
-  background: '#0F172A',
-  surface: '#1E293B',
-  surfaceMuted: '#334155',
-  border: '#334155',
-  textPrimary: '#F8FAFC',
-  textSecondary: '#94A3B8',
-  accent: '#38BDF8',
-  accentText: '#0F172A',
-  accentSoft: '#162C46',
-  accentSoftText: '#7DD3FC',
-  danger: '#F87171',
+  background: '#070A09',
+  surface: '#0D1311',
+  surfaceMuted: '#131D19',
+  border: '#1F3D30',
+  textPrimary: '#E2FCEB',
+  textSecondary: '#7FA692',
+  accent: '#22E584',
+  accentText: '#04140B',
+  accentSoft: '#0F291E',
+  accentSoftText: '#4ADE80',
+  highlight: '#FBBF24',
+  danger: '#FB7185',
 };
 
 export const LIGHT_THEME: AppTheme = {
   isDark: false,
-  background: '#F8FAFC',
-  surface: '#FFFFFF',
-  surfaceMuted: '#F1F5F9',
-  border: '#E2E8F0',
-  textPrimary: '#0F172A',
-  textSecondary: '#475569',
-  accent: '#0284C7',
-  accentText: '#FFFFFF',
-  accentSoft: '#E0F2FE',
-  accentSoftText: '#0369A1',
-  danger: '#DC2626',
+  background: '#EFECE4',
+  surface: '#F7F5EE',
+  surfaceMuted: '#E4E0D5',
+  border: '#BEB8A6',
+  textPrimary: '#111814',
+  textSecondary: '#4D5B53',
+  accent: '#15803D',
+  accentText: '#F7F5EE',
+  accentSoft: '#DCECE1',
+  accentSoftText: '#14532D',
+  highlight: '#B45309',
+  danger: '#B91C1C',
 };
+
+export const MONO_FONT = Platform.select({
+  android: 'monospace',
+  ios: 'Menlo',
+  default: 'monospace',
+});
 
 export const SPACING = {
   xs: 4,
@@ -55,14 +64,14 @@ export const SPACING = {
 } as const;
 
 export const RADII = {
-  card: 16,
-  input: 12,
-  button: 10,
-  pill: 999,
+  card: 8,
+  input: 6,
+  button: 6,
+  pill: 4,
 } as const;
 
 /**
- * Returns the Night Owl (dark) or Daylight (light) palette matching the system color scheme.
+ * Returns the Retro Noir CRT (dark) or Archival Paper Terminal (light) palette.
  */
 export function getTheme(scheme: ColorSchemeName | null): AppTheme {
   return scheme === 'dark' ? DARK_THEME : LIGHT_THEME;

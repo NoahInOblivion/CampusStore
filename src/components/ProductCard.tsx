@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-
 
 import { resolveCatalogImage } from '@/data/assets';
 import { Product } from '@/data/products';
-import { getTheme, RADII, SPACING } from '@/theme/tokens';
+import { getTheme, MONO_FONT, RADII, SPACING } from '@/theme/tokens';
 
 type ProductCardProps = {
   product: Product;
@@ -20,9 +20,12 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       style={[
         styles.card,
         { backgroundColor: theme.surface, borderColor: theme.border },
-        !theme.isDark && styles.lightElevation,
       ]}>
-      <View style={[styles.imageContainer, { backgroundColor: theme.surfaceMuted }]}>
+      <View
+        style={[
+          styles.imageContainer,
+          { backgroundColor: theme.surfaceMuted, borderColor: theme.border },
+        ]}>
         {imageSource && !imageError ? (
           <Image
             source={imageSource}
@@ -47,7 +50,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </View>
 
       <View style={styles.footerRow}>
-        <Text style={[styles.price, { color: theme.textPrimary }]}>₹{product.price}</Text>
+        <Text style={[styles.price, { color: theme.highlight }]}>₹{product.price}</Text>
         <Pressable
           onPress={() => onAdd(product)}
           accessibilityRole="button"
@@ -55,9 +58,9 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
           android_ripple={{ color: theme.accentSoft }}
           style={({ pressed }) => [
             styles.addButton,
-            { backgroundColor: theme.accent, opacity: pressed ? 0.85 : 1 },
+            { backgroundColor: theme.accent, opacity: pressed ? 0.82 : 1 },
           ]}>
-          <Text style={[styles.addButtonText, { color: theme.accentText }]}>ADD</Text>
+          <Text style={[styles.addButtonText, { color: theme.accentText }]}>[ADD]</Text>
         </Pressable>
       </View>
     </View>
@@ -73,17 +76,11 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     justifyContent: 'space-between',
   },
-  lightElevation: {
-    elevation: 2,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-  },
   imageContainer: {
     width: '100%',
-    height: 112,
+    height: 108,
     borderRadius: RADII.input,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: SPACING.sm,
@@ -95,15 +92,17 @@ const styles = StyleSheet.create({
   fallbackText: {
     fontSize: 22,
     fontWeight: '800',
+    fontFamily: MONO_FONT,
   },
   infoBlock: {
     gap: SPACING.xs,
   },
   name: {
-    fontSize: 14,
-    fontWeight: '600',
-    lineHeight: 19,
-    minHeight: 38,
+    fontSize: 13,
+    fontWeight: '700',
+    fontFamily: MONO_FONT,
+    lineHeight: 18,
+    minHeight: 36,
   },
   quantity: {
     fontSize: 12,
@@ -117,16 +116,18 @@ const styles = StyleSheet.create({
   },
   price: {
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '800',
+    fontFamily: MONO_FONT,
   },
   addButton: {
     borderRadius: RADII.button,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: 7,
+    paddingHorizontal: SPACING.sm,
+    paddingVertical: 6,
   },
   addButtonText: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 0.4,
+    fontFamily: MONO_FONT,
+    letterSpacing: 0.3,
   },
 });

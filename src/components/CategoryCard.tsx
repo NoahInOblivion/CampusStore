@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-
 
 import { resolveCatalogImage } from '@/data/assets';
 import { Category } from '@/data/categories';
-import { getTheme, RADII, SPACING } from '@/theme/tokens';
+import { getTheme, MONO_FONT, RADII, SPACING } from '@/theme/tokens';
 
 type CategoryCardProps = {
   category: Category;
@@ -26,11 +26,14 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
         {
           backgroundColor: theme.surface,
           borderColor: theme.border,
-          opacity: pressed ? 0.88 : 1,
+          opacity: pressed ? 0.85 : 1,
         },
-        !theme.isDark && styles.lightElevation,
       ]}>
-      <View style={[styles.imageContainer, { backgroundColor: theme.surfaceMuted }]}>
+      <View
+        style={[
+          styles.imageContainer,
+          { backgroundColor: theme.surfaceMuted, borderColor: theme.border },
+        ]}>
         {imageSource && !imageError ? (
           <Image
             source={imageSource}
@@ -48,6 +51,9 @@ export function CategoryCard({ category, onPress }: CategoryCardProps) {
       <Text style={[styles.name, { color: theme.textPrimary }]} numberOfLines={2}>
         {category.name}
       </Text>
+      <Text style={[styles.routeHint, { color: theme.accent }]}>
+        /{category.id} &gt;
+      </Text>
     </Pressable>
   );
 }
@@ -61,17 +67,11 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     alignItems: 'center',
   },
-  lightElevation: {
-    elevation: 2,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-  },
   imageContainer: {
     width: '100%',
-    height: 108,
+    height: 104,
     borderRadius: RADII.input,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: SPACING.sm,
@@ -81,13 +81,20 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   fallbackInitial: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
+    fontFamily: MONO_FONT,
   },
   name: {
-    fontSize: 15,
-    fontWeight: '600',
-    lineHeight: 20,
+    fontSize: 14,
+    fontWeight: '700',
+    fontFamily: MONO_FONT,
+    lineHeight: 19,
     textAlign: 'center',
+  },
+  routeHint: {
+    fontSize: 11,
+    fontWeight: '700',
+    fontFamily: MONO_FONT,
   },
 });

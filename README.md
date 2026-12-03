@@ -3,8 +3,8 @@
 **Tools to make school cool.** — A mobile campus-essentials browsing app built with **Expo + React Native + TypeScript + Expo Router**, following a 5-milestone progressive syllabus (`assignment-1` → `assignment-5`).
 
 ## Theme & Design System
-- **Night Owl Study (Dark Mode)** (`#0F172A` canvas, `#1E293B` elevated cards, `#38BDF8` sky accent, `#F8FAFC` text)
-- **Daylight Study (Light Mode)** (`#F8FAFC` canvas, `#FFFFFF` cards, `#0284C7` sky accent, `#0F172A` text)
+- **Retro Noir Terminal (Dark Mode)** (`#070A09` CRT obsidian canvas, `#0D1311` terminal surface, `#22E584` phosphor green accent, `#FBBF24` amber highlights, `#E2FCEB` text, monospace typography)
+- **Archival Paper Terminal (Light Mode)** (`#EFECE4` warm paper canvas, `#F7F5EE` card surface, `#15803D` terminal ink accent, `#B45309` amber ink, `#111814` text)
 - Automatically matches the Android/iOS system theme via React Native's `useColorScheme()` and plain typed tokens in `src/theme/tokens.ts`.
 
 ## Navigation Flow
@@ -12,7 +12,7 @@
 Root Stack (src/app/_layout.tsx)
 ├── (tabs) (src/app/(tabs)/_layout.tsx)
 │   ├── index.tsx      → CampusStore Home (header, controlled search preview, 2-col CategoryCard grid)
-│   └── explore.tsx    → Explore CampusStore (Student Union pickup desk & browsing guide)
+│   └── explore.tsx    → Explore CampusStore (pickup counter & "Jump to a Category" hyperlinks)
 └── category/[id].tsx  → Dynamic Category Detail (2-col FlatList, ListHeaderComponent, ListEmptyComponent, 404 fallback)
 ```
 

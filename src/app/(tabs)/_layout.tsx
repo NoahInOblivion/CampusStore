@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Image, StyleSheet, useColorScheme } from 'react-native';
 
-import { getTheme } from '@/theme/tokens';
+import { getTheme, MONO_FONT } from '@/theme/tokens';
 
 const HOME_ICON = require('@/assets/images/tabIcons/home.png');
 const EXPLORE_ICON = require('@/assets/images/tabIcons/explore.png');
@@ -51,7 +51,9 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   tabLabel: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 11,
+    fontWeight: '700',
+    fontFamily: MONO_FONT,
+    letterSpacing: 0.4,
   },
 });

@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ProductCard } from '@/components/ProductCard';
 import { categories } from '@/data/categories';
 import { Product, products } from '@/data/products';
-import { getTheme, RADII, SPACING } from '@/theme/tokens';
+import { getTheme, MONO_FONT, RADII, SPACING } from '@/theme/tokens';
 
 export default function CategoryDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -37,19 +37,19 @@ export default function CategoryDetailScreen() {
               styles.stateCard,
               { backgroundColor: theme.surface, borderColor: theme.border },
             ]}>
-            <Text style={[styles.notFoundBadge, { color: theme.danger }]}>404</Text>
+            <Text style={[styles.notFoundBadge, { color: theme.danger }]}>ERR::404</Text>
             <Text style={[styles.stateTitle, { color: theme.textPrimary }]}>
               Category not found
             </Text>
             <Text style={[styles.bodyText, { color: theme.textSecondary }]}>
-              We could not find a campus category matching ID &ldquo;{id ?? 'unknown'}&rdquo;.
+              No campus aisle matched route parameter &ldquo;{id ?? 'unknown'}&rdquo;.
             </Text>
             <Pressable
               onPress={() => router.back()}
               accessibilityRole="button"
               style={[styles.actionButton, { backgroundColor: theme.accent }]}>
               <Text style={[styles.actionButtonText, { color: theme.accentText }]}>
-                Back to Home
+                [ Back to Home ]
               </Text>
             </Pressable>
           </View>
@@ -76,11 +76,12 @@ export default function CategoryDetailScreen() {
         ListHeaderComponent={
           <View style={styles.headerBlock}>
             <Text style={[styles.categoryTitle, { color: theme.textPrimary }]}>
-              {category.name}
+              &gt;_ {category.name}
             </Text>
             <Text style={[styles.countText, { color: theme.textSecondary }]}>
-              {categoryProducts.length}{' '}
-              {categoryProducts.length === 1 ? 'item available' : 'items available'}
+              {`// ${categoryProducts.length} ${
+                categoryProducts.length === 1 ? 'item indexed' : 'items indexed'
+              }`}
             </Text>
           </View>
         }
@@ -90,24 +91,28 @@ export default function CategoryDetailScreen() {
               styles.stateCard,
               { backgroundColor: theme.surface, borderColor: theme.border },
             ]}>
-            <View style={[styles.emptyPill, { backgroundColor: theme.accentSoft }]}>
+            <View
+              style={[
+                styles.emptyPill,
+                { backgroundColor: theme.accentSoft, borderColor: theme.border },
+              ]}>
               <Text style={[styles.emptyPillText, { color: theme.accentSoftText }]}>
-                Shelf Empty
+                [ SHELF_EMPTY ]
               </Text>
             </View>
             <Text style={[styles.stateTitle, { color: theme.textPrimary }]}>
               No products in {category.name} yet
             </Text>
             <Text style={[styles.bodyText, { color: theme.textSecondary }]}>
-              This category is valid, but there are currently zero items in stock. Check back
-              after the next Student Union restock.
+              This category is valid, but zero items are currently stocked. Check back after
+              the next Student Union restock.
             </Text>
             <Pressable
               onPress={() => router.back()}
               accessibilityRole="button"
               style={[styles.actionButton, { backgroundColor: theme.accent }]}>
               <Text style={[styles.actionButtonText, { color: theme.accentText }]}>
-                Browse Other Categories
+                [ Browse Other Categories ]
               </Text>
             </Pressable>
           </View>
@@ -135,13 +140,15 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
   categoryTitle: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
+    fontFamily: MONO_FONT,
     letterSpacing: -0.3,
   },
   countText: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: '600',
+    fontFamily: MONO_FONT,
   },
   columnWrapper: {
     justifyContent: 'space-between',
@@ -155,21 +162,25 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   notFoundBadge: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '800',
+    fontFamily: MONO_FONT,
   },
   emptyPill: {
     borderRadius: RADII.pill,
+    borderWidth: 1,
     paddingHorizontal: SPACING.md,
     paddingVertical: 6,
   },
   emptyPillText: {
     fontSize: 12,
     fontWeight: '700',
+    fontFamily: MONO_FONT,
   },
   stateTitle: {
-    fontSize: 19,
+    fontSize: 18,
     fontWeight: '700',
+    fontFamily: MONO_FONT,
     textAlign: 'center',
   },
   bodyText: {
@@ -184,7 +195,8 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
   },
   actionButtonText: {
-    fontSize: 14,
-    fontWeight: '700',
+    fontSize: 13,
+    fontWeight: '800',
+    fontFamily: MONO_FONT,
   },
 });

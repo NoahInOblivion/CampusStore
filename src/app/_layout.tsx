@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 
-import { getTheme } from '@/theme/tokens';
+import { getTheme, MONO_FONT } from '@/theme/tokens';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -14,8 +14,13 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: theme.surface },
-          headerTintColor: theme.textPrimary,
-          headerTitleStyle: { fontWeight: '700' },
+          headerTintColor: theme.accent,
+          headerShadowVisible: false,
+          headerTitleStyle: {
+            fontWeight: '700',
+            fontFamily: MONO_FONT,
+            color: theme.textPrimary,
+          },
           contentStyle: { backgroundColor: theme.background },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
