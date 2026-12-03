@@ -1,56 +1,78 @@
-# Welcome to your Expo app 👋
+# CampusStore
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Tools to make school cool.** — A mobile campus-essentials browsing app built with **Expo + React Native + TypeScript + Expo Router**, following a 5-milestone progressive syllabus (`assignment-1` → `assignment-5`).
 
-## Get started
+## Theme & Design System
+- **Night Owl Study (Dark Mode)** (`#0F172A` canvas, `#1E293B` elevated cards, `#38BDF8` sky accent, `#F8FAFC` text)
+- **Daylight Study (Light Mode)** (`#F8FAFC` canvas, `#FFFFFF` cards, `#0284C7` sky accent, `#0F172A` text)
+- Automatically matches the Android/iOS system theme via React Native's `useColorScheme()` and plain typed tokens in `src/theme/tokens.ts`.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Navigation Flow
+```text
+Root Stack (src/app/_layout.tsx)
+├── (tabs) (src/app/(tabs)/_layout.tsx)
+│   ├── index.tsx      → CampusStore Home (header, controlled search preview, 2-col CategoryCard grid)
+│   └── explore.tsx    → Explore CampusStore (Student Union pickup desk & browsing guide)
+└── category/[id].tsx  → Dynamic Category Detail (2-col FlatList, ListHeaderComponent, ListEmptyComponent, 404 fallback)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Folder Tree
+```text
+assets/
+  images/
+    catalog/              # Bundled local PNGs for 4 categories and 12 products
+    tabIcons/             # Native tab icons
+src/
+  app/
+    _layout.tsx           # Root Stack navigator
+    (tabs)/
+      _layout.tsx         # Bottom Tabs (Home, Explore)
+      index.tsx           # Home screen
+      explore.tsx         # Explore screen
+    category/
+      [id].tsx            # Dynamic category detail with FlatList
+  components/
+    CategoryCard.tsx      # Reusable category tile with Pressable & image fallback
+    ProductCard.tsx       # Reusable product tile (2-line name, pack size, ₹ price, ADD alert)
+  data/
+    assets.ts             # Local require(...) image resolver
+    categories.ts         # Category type + 4 campus categories
+    products.ts           # Product type + 12 campus products
+  theme/
+    tokens.ts             # Night Owl & Daylight theme tokens
+```
 
-### Other setup steps
+## TypeScript Models
+```ts
+export type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+export type Product = {
+  id: string;
+  categoryId: string;
+  name: string;
+  price: number;
+  quantity: string;
+  image: string;
+};
+```
 
-## Learn more
+## Running on Android Expo Go
+```bash
+npm install
+npx expo start
+```
+Scan the QR code with **Expo Go** on Android.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Manual Test Scenarios
+1. **Home & Header (A1):** Confirm `CampusStore`, `"Tools to make school cool."`, and `"Main Campus • Student Union"` render cleanly inside safe areas in both Light and Dark system modes.
+2. **Search & Category Grid (A2):** Type into the search input to verify `"Searching for: ..."` appears only for non-empty trimmed text and the `Clear` button resets the query. Verify 4 category cards render in a 2-column grid.
+3. **Dynamic Routing & Invalid ID (A3):** Tap each category to open `/category/[id]` with the matching Stack title. Navigate to `/category/999` to verify the `"Category not found"` view and Back navigation.
+4. **Filtered Products & ADD Alert (A4):** Confirm each category lists only products matching its `categoryId`, displays `₹` prices and pack sizes, and tapping `ADD` triggers a product-specific `"cart is coming soon"` alert.
+5. **Two-Column FlatList & Empty State (A5):** Verify 2 cards per row on phone viewports and distinct UI between a valid empty category (`ListEmptyComponent`: `"Shelf Empty"`) and an invalid ID (`"Category not found"`).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Screenshots
+- Add 2 Expo Go Android screenshots here before final submission (Home grid & Category detail `FlatList`).
