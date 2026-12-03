@@ -1,9 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View, useColorScheme } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { resolveCatalogImage } from '@/data/assets';
+import { ProductCard } from '@/components/ProductCard';
 import { categories } from '@/data/categories';
+import { Product, products } from '@/data/products';
 import { getTheme, RADII, SPACING } from '@/theme/tokens';
 
 export default function CategoryDetailScreen() {
@@ -13,6 +14,10 @@ export default function CategoryDetailScreen() {
 
   const category = categories.find((item) => item.id === id);
 
+  function handleAddProduct(product: Product) {
+    Alert.alert('Cart Coming Soon', `${product.name} — cart is coming soon!`);
+  }
+
   if (!category) {
     return (
       <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]} edges={['bottom']}>
@@ -20,7 +25,7 @@ export default function CategoryDetailScreen() {
         <View style={styles.centerContainer}>
           <View
             style={[
-              styles.card,
+              styles.notFoundCard,
               { backgroundColor: theme.surface, borderColor: theme.border },
             ]}>
             <Text style={[styles.notFoundBadge, { color: theme.danger }]}>404</Text>
@@ -42,28 +47,29 @@ export default function CategoryDetailScreen() {
     );
   }
 
-  const imageSource = resolveCatalogImage(category.image);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
 
   return (
     <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.background }]} edges={['bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
-      <View style={styles.container}>
-        <View
-          style={[
-            styles.heroCard,
-            { backgroundColor: theme.surface, borderColor: theme.border },
-          ]}>
-          {imageSource && (
-            <View style={[styles.imageWell, { backgroundColor: theme.surfaceMuted }]}>
-              <Image source={imageSource} style={styles.heroImage} resizeMode="contain" />
-            </View>
-          )}
-          <Text style={[styles.title, { color: theme.textPrimary }]}>{category.name}</Text>
-          <Text style={[styles.bodyText, { color: theme.textSecondary }]}>
-            Products coming next. Stay tuned as campus inventory is linked to this category.
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
+        <View style={styles.headerBlock}>
+          <Text style={[styles.categoryTitle, { color: theme.textPrimary }]}>
+            {category.name}
+          </Text>
+          <Text style={[styles.countText, { color: theme.textSecondary }]}>
+            {categoryProducts.length} campus essentials available
           </Text>
         </View>
-      </View>
+
+        <View style={styles.grid}>
+          {categoryProducts.map((product) => (
+            <ProductCard key={product.id} product={product} onAdd={handleAddProduct} />
+          ))}
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -77,35 +83,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: SPACING.lg,
   },
-  container: {
-    flex: 1,
-    padding: SPACING.lg,
-  },
-  card: {
+  notFoundCard: {
     borderRadius: RADII.card,
     borderWidth: 1,
     padding: SPACING.xl,
     alignItems: 'center',
     gap: SPACING.md,
-  },
-  heroCard: {
-    borderRadius: RADII.card,
-    borderWidth: 1,
-    padding: SPACING.xl,
-    alignItems: 'center',
-    gap: SPACING.md,
-  },
-  imageWell: {
-    width: 112,
-    height: 112,
-    borderRadius: RADII.card,
-    padding: SPACING.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  heroImage: {
-    width: '100%',
-    height: '100%',
   },
   notFoundBadge: {
     fontSize: 28,
@@ -130,5 +113,27 @@ const styles = StyleSheet.create({
   backButtonText: {
     fontSize: 14,
     fontWeight: '700',
+  },
+  scrollContent: {
+    padding: SPACING.lg,
+    gap: SPACING.lg,
+  },
+  headerBlock: {
+    gap: SPACING.xs,
+  },
+  categoryTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: -0.3,
+  },
+  countText: {
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: SPACING.md,
   },
 });
